@@ -22,7 +22,13 @@ const filteredInternships = computed(() => {
   const query = search.value.trim().toLocaleLowerCase('id')
   if (!query) return internships.value
   return internships.value.filter((internship) =>
-    [internship.title, internship.description, internship.campus_unit_id]
+    [
+      internship.title,
+      internship.description,
+      internship.campus_unit_id,
+      internship.campus_unit?.name,
+      internship.campus_unit?.campus_unit_profile?.unit_name,
+    ]
       .join(' ')
       .toLocaleLowerCase('id')
       .includes(query),
@@ -157,7 +163,7 @@ onMounted(async () => {
     <div v-if="selectedInternship" class="fixed inset-0 z-10 grid place-items-center bg-[#10251bcc] p-5" @click.self="selectedInternship = null">
       <section class="relative max-h-[90vh] w-[min(570px,100%)] overflow-y-auto rounded-2xl bg-white p-8 shadow-2xl max-[620px]:p-6" role="dialog" aria-modal="true" :aria-label="selectedInternship.title">
         <button class="absolute right-4 top-4 grid size-9 place-items-center rounded-full border border-[#edf0ed] bg-white text-xl text-[#526059]" type="button" aria-label="Tutup" @click="selectedInternship = null; selectedCv = null">×</button>
-        <span class="section-label">Unit kampus</span>
+        <span class="section-label">{{ selectedInternship.campus_unit?.campus_unit_profile?.unit_name || selectedInternship.campus_unit?.name || 'Unit kampus' }}</span>
         <h2 class="mb-2 mt-3 mr-8 text-2xl font-semibold tracking-tight">{{ selectedInternship.title }}</h2>
         <p class="whitespace-pre-line text-[13px] leading-7 text-[#75817b]">{{ selectedInternship.description }}</p>
         <div class="my-5 grid grid-cols-3 gap-3 border-y border-[#edf0ed] py-4 text-[11px] max-[620px]:grid-cols-1">

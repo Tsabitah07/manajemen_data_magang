@@ -26,7 +26,13 @@ class UpdateRequest extends FormRequest
         $rules = [
             'name' => ['nullable', 'string', 'max:255'],
             'phone' => ['nullable', 'string', 'max:20'],
-            'email' => ['nullable', 'string', 'email', 'max:255', 'unique:users,email'],
+            'email' => [
+                'nullable',
+                'string',
+                'email',
+                'max:255',
+                Rule::unique('users', 'email')->ignore($this->user()?->id),
+            ],
             'password' => ['nullable', 'string', 'min:8'],
             'profile_picture' => ['nullable', 'image', 'max:2048'],
         ];

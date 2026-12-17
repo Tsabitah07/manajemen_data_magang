@@ -39,4 +39,6 @@ Route::group(['prefix' => 'intern-application', 'middleware' => 'auth:sanctum'],
         Route::get('/', [InternshipApplicationController::class, 'index']);
         Route::put('/', [InternshipApplicationController::class, 'update']);
     });
+
+    Route::get('/{id}/cv', [InternshipApplicationController::class, 'downloadCv']);
 });

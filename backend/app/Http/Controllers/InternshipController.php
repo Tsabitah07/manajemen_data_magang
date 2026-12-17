@@ -12,7 +12,21 @@ class InternshipController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Internship::query()->with('campusUnit');
+        $query = Internship::query()->with([
+            'campusUnit:id,name',
+            'campusUnit.campusUnitProfile',
+        ]);
+
+        $user = $request->user();
+        $includeClosed = $request->boolean('include_closed')
+            && $user
+            && in_array($user->role, ['campus-unit', 'admin'], true);
+
+        if (! $includeClosed) {
+            $query->where('is_open', true);
+        } elseif ($user->role === 'campus-unit') {
+            $query->where('campus_unit_id', $user->id);
+        }
 
         if ($request->query('id') !== null) {
             $query->whereKey($request->query('id'));

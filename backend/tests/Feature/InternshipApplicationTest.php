@@ -189,7 +189,7 @@ test('students can submit an application and campus units can review it', functi
 });
 
 test('students must upload a CV when the internship requires it', function () {
-    Storage::fake('public');
+    Storage::fake('local');
 
     $student = User::factory()->create(['role' => 'student']);
     $campusUnit = User::factory()->create(['role' => 'campus-unit']);
@@ -221,7 +221,7 @@ test('students must upload a CV when the internship requires it', function () {
 
     $application = InternshipApplication::firstOrFail();
     expect($application->cv)->not->toBeNull();
-    Storage::disk('public')->assertExists(str_replace('/storage/', '', $application->cv));
+    Storage::disk('local')->assertExists($application->cv);
 });
 
 test('students can withdraw a waiting application', function () {

@@ -20,7 +20,9 @@ defineEmits<{
       <span class="grid size-10 place-items-center rounded-xl bg-[#e5f3e9] text-[17px] font-extrabold text-[#196b4a]" aria-hidden="true">{{ internship.title.slice(0, 1) || 'M' }}</span>
       <span class="rounded-[20px] bg-[#e8f4eb] px-2 py-[6px] text-[9px] font-bold text-[#408258]">Pendaftaran dibuka</span>
     </div>
-    <p class="mb-[5px] mt-[19px] text-[11px] font-bold text-[#75817b]">Unit kampus</p>
+    <p class="mb-[5px] mt-[19px] text-[11px] font-bold text-[#75817b]">
+      {{ internship.campus_unit?.campus_unit_profile?.unit_name || internship.campus_unit?.name || 'Unit kampus' }}
+    </p>
     <h2 class="m-0 text-[17px] font-semibold tracking-[-0.5px]">{{ internship.title }}</h2>
     <p class="mb-[15px] mt-[9px] line-clamp-3 min-h-[57px] overflow-hidden text-[11px] leading-[1.7] text-[#75817b]">{{ internship.description }}</p>
     <p v-if="internship.cv_required" class="mb-3 text-[10px] font-semibold text-[#196b4a]">CV wajib dilampirkan</p>
