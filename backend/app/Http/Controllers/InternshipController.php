@@ -2,7 +2,7 @@
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\internship\storeRequest;
+use App\Http\Requests\internship\StoreRequest;
 use App\Http\Requests\internship\UpdateRequest;
 use App\Models\Internship;
 use Illuminate\Http\Request;
@@ -42,7 +42,7 @@ class InternshipController extends Controller
         ]);
     }
 
-    public function store(storeRequest $request)
+    public function store(StoreRequest $request)
     {
         $validatedData = $request->validated();
 
